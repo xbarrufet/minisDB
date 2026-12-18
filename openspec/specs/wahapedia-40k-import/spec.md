@@ -85,6 +85,10 @@ The importer SHALL write the game `40k`; `Source.csv` rows as `sources` (name, u
 - **WHEN** a datasheet's `loadout` field contains weapon entries
 - **THEN** each entry is stored as a `loadouts` row for that unit, with its cleaned name and `kind` equal to `weapon`
 
+#### Scenario: A loadout contains an equipment prefix
+- **WHEN** a loadout entry has text before a colon, such as `This model is equipped with: 1 Kustom Choppa; 1 Kustom Shoota.`
+- **THEN** the stored loadout name contains only the text after the first colon, preserving semicolon-separated equipment entries
+
 #### Scenario: A weapon has no numeric cost
 - **WHEN** a loadout entry has no numeric cost
 - **THEN** its `loadouts.points` value is stored as `0`

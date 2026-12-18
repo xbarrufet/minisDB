@@ -67,7 +67,7 @@ describe('downloadAll', () => {
 
 describe('parseLoadout', () => {
   it('splits HTML entries, strips tags, decodes entities and extracts costs', () => {
-    expect(parseLoadout('<li>Multi-melta 10 pts</li><li>Power &amp; Fist</li>')).toEqual([
+    expect(parseLoadout('<li>This model is equipped with: Multi-melta 10 pts</li><li>Power &amp; Fist</li>')).toEqual([
       { name: 'Multi-melta', points: 10 },
       { name: 'Power & Fist', points: 0 },
     ])

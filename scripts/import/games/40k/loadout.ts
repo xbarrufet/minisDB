@@ -34,9 +34,10 @@ function cleanHtml(value: string): string[] {
 
 export function parseLoadout(value: string): ParsedLoadout[] {
   return cleanHtml(value).map((entry) => {
-    const cost = entry.match(/\b(\d+)\s*pts?\b/i)
+    const body = entry.includes(':') ? entry.slice(entry.indexOf(':') + 1).trim() : entry
+    const cost = body.match(/\b(\d+)\s*pts?\b/i)
     const points = cost ? Number.parseInt(cost[1], 10) : 0
-    const name = entry.replace(/\s*\b\d+\s*pts?\b\s*/i, ' ').replace(/\s+/g, ' ').trim()
+    const name = body.replace(/\s*\b\d+\s*pts?\b\s*/i, ' ').replace(/\s+/g, ' ').trim()
     return { name, points }
   })
 }

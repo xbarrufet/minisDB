@@ -29,3 +29,6 @@ supabase/.branches/
 .vscode/
 .idea/
 *.swp
+
+# Importer cache
+datasources/cache/

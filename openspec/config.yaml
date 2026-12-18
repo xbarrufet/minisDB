@@ -30,3 +30,5 @@ schema: spec-driven
 #     archive:
 #       guidance:
 #         - Summarize the archive outcome before finishing
+Project context:
+- Use skill grill-me when creating or reviewing changes

@@ -7,7 +7,7 @@ export const BASE_URL = 'https://wahapedia.ru/wh40k11ed'
 export const REQUIRED_COLUMNS = {
   Factions: ['id', 'name', 'link'],
   Source: ['id', 'name', 'type', 'edition', 'version', 'errata_date', 'errata_link'],
-  Datasheets: ['id', 'name', 'faction_id', 'source_id', 'role'],
+  Datasheets: ['id', 'name', 'faction_id', 'source_id', 'role', 'loadout'],
   Datasheets_keywords: ['datasheet_id', 'keyword', 'model', 'is_faction_keyword'],
 } as const
 

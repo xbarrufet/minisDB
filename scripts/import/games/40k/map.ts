@@ -1,5 +1,6 @@
 import type { CatalogBundle, MapResult, Row } from '../../core/types.ts'
 import type { Raw40k } from './download.ts'
+import { parseLoadout } from './loadout.ts'
 
 export const GAME_ID = '40k'
 
@@ -49,6 +50,7 @@ export function map40k(raw: Raw40k, version: string): MapResult {
   const factionIds = new Set(factionNodes.map((f) => f.id as string))
 
   const units: Row[] = []
+  const loadouts: Row[] = []
   const unitFactionNodes: Row[] = []
   const labels = new Map<string, Row>()
   const unitLabels = new Map<string, Row>()
@@ -89,6 +91,17 @@ export function map40k(raw: Raw40k, version: string): MapResult {
       name: str(d.name),
       profile_type: role,
     })
+    for (const [position, loadout] of parseLoadout(str(d.loadout)).entries()) {
+      loadouts.push({
+        id: `40k-loadout-${dsId}-${position}`,
+        game_id: GAME_ID,
+        unit_id: unitId,
+        parent_id: null,
+        name: loadout.name,
+        kind: 'weapon',
+        points: loadout.points,
+      })
+    }
     loadedUnits.add(unitId)
     unitFactionNodes.push({ unit_id: unitId, faction_node_id: factionId, relation_type: 'available_in' })
     if (role !== null) link(unitId, label('battlefield_role', role), null)
@@ -114,6 +127,7 @@ export function map40k(raw: Raw40k, version: string): MapResult {
       sources,
       faction_nodes: factionNodes,
       units,
+      loadouts,
       labels: [...labels.values()],
       unit_faction_nodes: unitFactionNodes,
       unit_labels: [...unitLabels.values()],

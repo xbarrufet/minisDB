@@ -1,11 +1,14 @@
 begin;
 
+-- The 40K importer may already have created the `40k` game. Keep the
+-- verification fixture runnable against a database containing imported data.
 insert into public.games (id, name) values
   ('infinity', 'Infinity'),
   ('mesbg', 'Middle-earth Strategy Battle Game'),
   ('old-world', 'Warhammer: The Old World'),
   ('40k', 'Warhammer 40,000'),
-  ('shatterpoint', 'Star Wars: Shatterpoint');
+  ('shatterpoint', 'Star Wars: Shatterpoint')
+on conflict (id) do nothing;
 
 insert into public.sources (id, game_id, name, version) values
   ('infinity-rules', 'infinity', 'Infinity rules', 'fixture'),
@@ -33,7 +36,7 @@ insert into public.labels (id, game_id, name, slug, label_type) values
   ('label-501st', 'shatterpoint', '501st', '501st', 'affiliation'),
   ('label-jedi', 'shatterpoint', 'Jedi', 'jedi', 'role'),
   ('label-clone-wars', 'shatterpoint', 'Clone Wars', 'clone-wars', 'era'),
-  ('label-keyword-character', '40k', 'Character', 'character', 'keyword');
+  ('fixture-label-keyword-character', '40k', 'Fixture Character', 'fixture-character', 'keyword');
 
 insert into public.unit_labels (unit_id, label_id, position) values
   ('shatterpoint-anakin', 'label-501st', 1),

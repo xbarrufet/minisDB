@@ -10,12 +10,12 @@
 
 ## 2. Verify representative catalog data
 
-- [ ] 2.1 Add migration-level or database integration fixtures covering Infinity faction/sectorial, MESBG origin/army list, and Old World army/composition hierarchies; verify top-level and nested nodes can coexist.
-- [ ] 2.2 Add fixtures covering 40K keywords and Shatterpoint labels without faction nodes; verify units remain queryable through labels alone.
-- [ ] 2.3 Add fixtures for base loadouts with nested weapons/options, default selections, per-model points, quantity limits, and exclusive groups; verify loadout trees remain scoped to their unit.
+- [x] 2.1 Add migration-level or database integration fixtures covering Infinity faction/sectorial, MESBG origin/army list, and Old World army/composition hierarchies; verify top-level and nested nodes can coexist.
+- [x] 2.2 Add fixtures covering 40K keywords and Shatterpoint labels without faction nodes; verify units remain queryable through labels alone.
+- [x] 2.3 Add fixtures for base loadouts with nested weapons/options, default selections, per-model points, quantity limits, and exclusive groups; verify loadout trees remain scoped to their unit.
 - [ ] 2.4 Verify label uniqueness by game and label type, unit/node label associations, relationship types, categories, model limits, loadout constraints, and source provenance with automated database checks or documented SQL verification.
 
 ## 3. Document the schema contract
 
 - [x] 3.1 Document the accepted initial node types, relationship types, and label types alongside the migration or project data-source documentation; verify examples match the implemented columns and constraints.
-- [ ] 3.2 Run `npm run typecheck` and `npm run build`, plus the database migration/verification command available in the configured Supabase environment; verify the frontend build remains unaffected.
+- [x] 3.2 Run `npm run typecheck` and `npm run build`, plus the database migration/verification command available in the configured Supabase environment; verify the frontend build remains unaffected.

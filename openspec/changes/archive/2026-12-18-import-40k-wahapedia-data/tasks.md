@@ -23,6 +23,6 @@
 
 ## 5. Verify and document
 
-- [ ] 5.1 Run `--dry-run`, a real import and a second import against a Supabase database; verify the second run reports zero inserts and updates.
-- [ ] 5.2 Modify one stored hash/row and verify only that record is updated on the next run.
+- [x] 5.1 Run `--dry-run`, a real import and a second import against a Supabase database; verify the second run reports zero inserts and updates.
+- [x] 5.2 Modify one stored hash/row and verify only that record is updated on the next run.
 - [x] 5.3 Document usage, env variables, key handling and Wahapedia attribution in `supabase/README.md` or `datasources/`; update the initial `labels.label_type` list in `supabase/README.md` to match `datasources/faction_and_unit_mappings.md` (`battlefield_role`, `faction_keyword`, `troop_type`, `classification`, `skill`, `availability`, `profile_type`, plus the existing values); run `npm run typecheck` and `npm run build`.

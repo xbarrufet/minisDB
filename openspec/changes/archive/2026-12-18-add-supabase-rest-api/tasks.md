@@ -15,4 +15,4 @@
 
 - [x] 3.1 Add integration checks for listing, filtering, relational selection, creating, updating, and deleting catalog records through Supabase REST; verify constraint failures are returned without partial data.
 - [x] 3.2 Document the `/rest/v1` resources, headers, query examples, pagination conventions, relation selects, environment variables, and personal-project access scope in `supabase/README.md` or project documentation; verify every example matches the deployed schema.
-- [ ] 3.3 Run `npm run typecheck` and `npm run build`, plus the Supabase migration/lint and REST verification commands available in the configured environment; verify the frontend build remains unaffected.
+- [x] 3.3 Run `npm run typecheck` and `npm run build`, plus the Supabase migration/lint and REST verification commands available in the configured environment; verify the frontend build remains unaffected.

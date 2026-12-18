@@ -1,0 +1,888 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniVault — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005D42',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#047857',
+        'light-on-primary-container': '#9FFDD3',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#005683',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006FA8',
+        'light-on-tertiary-container': '#DBECFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#D9E5DD',
+        'light-on-surface-variant': '#3E4943',
+        'light-outline': '#6E7A73',
+        'light-outline-variant': '#BDC9C1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#7BD8B1',
+        'light-unbuilt': '#0061A3',
+        'light-on-unbuilt': '#FFFFFF',
+        'light-unbuilt-container': '#D1E4FF',
+        'light-on-unbuilt-container': '#001D36',
+        'light-primed': '#1360A5',
+        'light-on-primed': '#FFFFFF',
+        'light-primed-container': '#D3E4FF',
+        'light-on-primed-container': '#001C38',
+        'light-wip': '#904D00',
+        'light-on-wip': '#FFFFFF',
+        'light-wip-container': '#FFDCC3',
+        'light-on-wip-container': '#2F1500',
+        'light-battle-ready': '#006C4E',
+        'light-on-battle-ready': '#FFFFFF',
+        'light-battle-ready-container': '#87F8C9',
+        'light-on-battle-ready-container': '#002115',
+        'light-parade-ready': '#732EE4',
+        'light-on-parade-ready': '#FFFFFF',
+        'light-parade-ready-container': '#EADDFF',
+        'light-on-parade-ready-container': '#25005A',
+        'dark-primary': '#7BD8B1',
+        'dark-on-primary': '#003827',
+        'dark-primary-container': '#047857',
+        'dark-on-primary-container': '#9FFDD3',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#93CCFF',
+        'dark-on-tertiary': '#003351',
+        'dark-tertiary-container': '#006FA8',
+        'dark-on-tertiary-container': '#DBECFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#3E4943',
+        'dark-on-surface-variant': '#BDC9C1',
+        'dark-outline': '#88938C',
+        'dark-outline-variant': '#3E4943',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#006C4E',
+        'dark-unbuilt': '#9ECAFF',
+        'dark-on-unbuilt': '#003258',
+        'dark-unbuilt-container': '#00497D',
+        'dark-on-unbuilt-container': '#D1E4FF',
+        'dark-primed': '#A2C9FF',
+        'dark-on-primed': '#00315B',
+        'dark-primed-container': '#004881',
+        'dark-on-primed-container': '#D3E4FF',
+        'dark-wip': '#FFB77D',
+        'dark-on-wip': '#4D2600',
+        'dark-wip-container': '#6E3900',
+        'dark-on-wip-container': '#FFDCC3',
+        'dark-battle-ready': '#6ADBAE',
+        'dark-on-battle-ready': '#003827',
+        'dark-battle-ready-container': '#00513A',
+        'dark-on-battle-ready-container': '#87F8C9',
+        'dark-parade-ready': '#D2BBFF',
+        'dark-on-parade-ready': '#3F008E',
+        'dark-parade-ready-container': '#5A00C6',
+        'dark-on-parade-ready-container': '#EADDFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Shell -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-8">
+          <a href="#home" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">swords</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-light-on-surface leading-none" data-design-text-token="headline-md">MiniVault</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Personal Hobby DB</span>
+            </div>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+            <a href="#home" aria-current="page" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Home</span>
+            </a>
+            <a href="#games" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Games &amp; Factions</span>
+            </a>
+            <a href="#miniatures" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Miniatures</span>
+            </a>
+            <a href="#sessions" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Painting Log</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add Mini</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-log-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">brush</span>
+            <span data-design-text-token="label-lg">Log Session</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workbench Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-8 py-8 flex flex-col gap-8">
+
+      <!-- Page Intro & Summary Strip -->
+      <section aria-labelledby="home-heading" class="flex flex-col gap-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 id="home-heading" class="font-headline text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+              Workbench Overview
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Track your armies, painting backlog, and recent brush time across all game systems.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+            <span class="material-symbols-outlined text-light-secondary text-headline-sm" aria-hidden="true">local_fire_department</span>
+            <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">4-day painting streak</span>
+          </div>
+        </div>
+
+        <!-- 4-Card KPI Summary Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <!-- KPI 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg border border-light-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Miniatures</span>
+              <span class="w-8 h-8 rounded-full bg-light-surface-container-low text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">groups</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">486</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">4 games</span>
+            </div>
+          </article>
+
+          <!-- KPI 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg border border-light-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Battle &amp; Parade Ready</span>
+              <span class="w-8 h-8 rounded-full bg-light-battle-ready-container text-light-on-battle-ready-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">verified</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">289</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">59.5%</span>
+            </div>
+          </article>
+
+          <!-- KPI 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg border border-light-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">In Progress (WIP)</span>
+              <span class="w-8 h-8 rounded-full bg-light-wip-container text-light-on-wip-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">palette</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-secondary tabular-nums" data-design-text-token="headline-lg">64</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">7 units</span>
+            </div>
+          </article>
+
+          <!-- KPI 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg border border-light-outline-variant p-5 shadow-sm flex flex-col justify-between gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Painting Time (30d)</span>
+              <span class="w-8 h-8 rounded-full bg-light-surface-container-low text-light-tertiary flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">schedule</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">24h 40m</span>
+              <span class="font-mono text-mono-sm text-light-tertiary tabular-nums" data-design-text-token="mono-sm">14 sessions</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Main 2-Column Grid: DB Statistics Table (Left) + Pie Chart (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Left Column (7 cols): Game Miniature DB Statistics Table -->
+        <section aria-labelledby="db-stats-heading" class="lg:col-span-7 flex">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg border border-light-outline-variant p-6 shadow-sm flex flex-col gap-5 w-full h-full">
+            <header class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <h2 id="db-stats-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                  Game Miniature DB Statistics
+                </h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Factions, units, and completion rate per wargame system.
+                </p>
+              </div>
+              <a href="#games" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Manage Games</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </header>
+
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant">
+                      <span data-design-text-token="label-md">Game</span>
+                    </th>
+                    <th scope="col" class="py-3 px-3 font-label text-label-md text-light-on-surface-variant text-right">
+                      <span data-design-text-token="label-md">Factions</span>
+                    </th>
+                    <th scope="col" class="py-3 px-3 font-label text-label-md text-light-on-surface-variant text-right">
+                      <span data-design-text-token="label-md">Units</span>
+                    </th>
+                    <th scope="col" class="py-3 px-3 font-label text-label-md text-light-on-surface-variant text-right">
+                      <span data-design-text-token="label-md">Minis</span>
+                    </th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant text-right">
+                      <span data-design-text-token="label-md">Painted</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3.5 px-4">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md font-semibold text-light-on-surface" data-design-text-token="body-md">Warhammer 40,000</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">10th Edition · 2,000 pts</span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">3</span>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">19</span>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">214</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <div class="inline-flex items-center gap-2 justify-end">
+                        <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">64%</span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3.5 px-4">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md font-semibold text-light-on-surface" data-design-text-token="body-md">Age of Sigmar</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">4th Edition · Spearhead</span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">2</span>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">14</span>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">148</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <div class="inline-flex items-center gap-2 justify-end">
+                        <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">51%</span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3.5 px-4">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md font-semibold text-light-on-surface" data-design-text-token="body-md">Kill Team</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Skirmish · 4 Kill Teams</span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">4</span>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">8</span>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">62</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <div class="inline-flex items-center gap-2 justify-end">
+                        <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">79%</span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3.5 px-4">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md font-semibold text-light-on-surface" data-design-text-token="body-md">Blood Bowl</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">League Season 3</span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">3</span>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">6</span>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">62</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <div class="inline-flex items-center gap-2 justify-end">
+                        <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">44%</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot class="bg-light-surface-container-low border-t border-light-outline-variant">
+                  <tr>
+                    <td class="py-3 px-4 font-label text-label-md text-light-on-surface">
+                      <span data-design-text-token="label-md">Total Collection</span>
+                    </td>
+                    <td class="py-3 px-3 font-mono text-mono-md font-semibold text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">12</span>
+                    </td>
+                    <td class="py-3 px-3 font-mono text-mono-md font-semibold text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">47</span>
+                    </td>
+                    <td class="py-3 px-3 font-mono text-mono-md font-semibold text-light-on-surface text-right tabular-nums">
+                      <span data-design-text-token="mono-md">486</span>
+                    </td>
+                    <td class="py-3 px-4 font-mono text-mono-md font-semibold text-light-primary text-right tabular-nums">
+                      <span data-design-text-token="mono-md">59.5%</span>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right Column (5 cols): Painting Status Pie Chart per Game -->
+        <section aria-labelledby="pie-chart-heading" class="lg:col-span-5 flex">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg border border-light-outline-variant p-6 shadow-sm flex flex-col gap-5 w-full h-full">
+            <header class="flex flex-col gap-1">
+              <h2 id="pie-chart-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                Painting Status per Game
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Select a game to inspect its miniature breakdown.
+              </p>
+            </header>
+
+            <!-- COMPONENT: tabs-horizontal -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-5 flex-1 justify-between">
+              <div role="tablist" aria-label="Game filter for pie chart" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant w-fit">
+                <button role="tab" data-game="all" aria-selected="true" tabindex="0" class="game-tab px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-sm">All</span>
+                </button>
+                <button role="tab" data-game="40k" aria-selected="false" tabindex="-1" class="game-tab px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-sm">40K</span>
+                </button>
+                <button role="tab" data-game="aos" aria-selected="false" tabindex="-1" class="game-tab px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-sm">AoS</span>
+                </button>
+                <button role="tab" data-game="killteam" aria-selected="false" tabindex="-1" class="game-tab px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-sm">Kill Team</span>
+                </button>
+                <button role="tab" data-game="bloodbowl" aria-selected="false" tabindex="-1" class="game-tab px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-sm">Blood Bowl</span>
+                </button>
+              </div>
+
+              <!-- Pie / Donut Chart + Legend -->
+              <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-6 my-auto">
+                <div class="relative w-44 h-44 shrink-0 flex items-center justify-center">
+                  <svg id="painting-pie-svg" viewBox="0 0 120 120" class="w-full h-full -rotate-90" role="img" aria-label="Painting status distribution pie chart">
+                    <!-- Segments rendered by inline script using DESIGN.md status colors -->
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <span id="pie-center-count" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">486</span>
+                    <span id="pie-center-label" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Minis</span>
+                  </div>
+                </div>
+
+                <ul id="pie-legend" class="flex-1 w-full flex flex-col gap-2.5">
+                  <!-- Legend rows populated by inline script -->
+                </ul>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- Bottom Full-Width Section: Latest Painting Sessions Table -->
+      <section aria-labelledby="sessions-heading">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest text-light-on-surface rounded-lg border border-light-outline-variant p-6 shadow-sm flex flex-col gap-5 w-full">
+          <header class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 id="sessions-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+                Latest Painting Sessions
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Recent hobby desk logs, model batches, and status upgrades.
+              </p>
+            </div>
+            <a href="#sessions" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Full Painting Log</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </header>
+
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Date</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Game &amp; Faction</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Unit / Batch</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant text-right">
+                    <span data-design-text-token="label-md">Minis</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">New Status</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant text-right">
+                    <span data-design-text-token="label-md">Duration</span>
+                  </th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md">Session Notes</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="sessions-table-body" class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">Dec 17</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md font-semibold text-light-on-surface" data-design-text-token="body-md">Warhammer 40,000</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Adeptus Astartes</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface">
+                    <span data-design-text-token="body-md">Hellblaster Squad</span>
+                  </td>
+                  <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                    <span data-design-text-token="mono-md">5</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <!-- COMPONENT: badge-status-battle-ready -->
+                    <span data-component-id="badge-status-battle-ready" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-battle-ready-container text-light-on-battle-ready-container font-label text-label-sm">
+                      <span class="w-2 h-2 rounded-full bg-light-battle-ready" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Battle Ready</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                    <span data-design-text-token="mono-md">2h 15m</span>
+                  </td>
+                  <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant max-w-xs">
+                    <span data-design-text-token="body-sm">Plasma glow coils + Martian crust basing</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">Dec 16</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md font-semibold text-light-on-surface" data-design-text-token="body-md">Age of Sigmar</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Gloomspite Gitz</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface">
+                    <span data-design-text-token="body-md">Squig Hoppers</span>
+                  </td>
+                  <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                    <span data-design-text-token="mono-md">10</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <!-- COMPONENT: badge-status-wip -->
+                    <span data-component-id="badge-status-wip" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-wip-container text-light-on-wip-container font-label text-label-sm">
+                      <span class="w-2 h-2 rounded-full bg-light-wip" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">WIP</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                    <span data-design-text-token="mono-md">1h 45m</span>
+                  </td>
+                  <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant max-w-xs">
+                    <span data-design-text-token="body-sm">Blocked in red hides and yellow hoods</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">Dec 15</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md font-semibold text-light-on-surface" data-design-text-token="body-md">Kill Team</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kommandos</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface">
+                    <span data-design-text-token="body-md">Nob &amp; Breacha Boy</span>
+                  </td>
+                  <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                    <span data-design-text-token="mono-md">2</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <!-- COMPONENT: badge-status-parade-ready -->
+                    <span data-component-id="badge-status-parade-ready" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-parade-ready-container text-light-on-parade-ready-container font-label text-label-sm">
+                      <span class="w-2 h-2 rounded-full bg-light-parade-ready" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Parade Ready</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                    <span data-design-text-token="mono-md">2h 30m</span>
+                  </td>
+                  <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant max-w-xs">
+                    <span data-design-text-token="body-sm">Edge highlights, weathering &amp; matte varnish</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">Dec 14</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md font-semibold text-light-on-surface" data-design-text-token="body-md">Blood Bowl</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Lizardmen</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface">
+                    <span data-design-text-token="body-md">Saurus Blockers</span>
+                  </td>
+                  <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                    <span data-design-text-token="mono-md">6</span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <!-- COMPONENT: badge-status-primed -->
+                    <span data-component-id="badge-status-primed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primed-container text-light-on-primed-container font-label text-label-sm">
+                      <span class="w-2 h-2 rounded-full bg-light-primed" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Primed</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface text-right tabular-nums">
+                    <span data-design-text-token="mono-md">0h 50m</span>
+                  </td>
+                  <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant max-w-xs">
+                    <span data-design-text-token="body-sm">Zenithal prime with bone highlight spray</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Quick Log Session Modal (Agile Hobby Workflow) -->
+    <div id="log-session-modal" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/50 flex items-center justify-center p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-xl max-w-md w-full p-6 flex flex-col gap-5">
+        <header class="flex items-center justify-between gap-4">
+          <h3 id="modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Log Painting Session</h3>
+          <button id="close-log-modal-btn" type="button" aria-label="Close dialog" class="w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface flex items-center justify-center cursor-pointer">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form id="log-session-form" class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Game &amp; Unit</span>
+            <input type="text" required placeholder="e.g. 40K · Terminators" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Minis Count</span>
+              <input type="number" min="1" value="5" required class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-md text-light-on-surface">
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Status Reached</span>
+              <select class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface">
+                <option value="Primed">Primed</option>
+                <option value="WIP">WIP</option>
+                <option value="Battle Ready" selected>Battle Ready</option>
+                <option value="Parade Ready">Parade Ready</option>
+              </select>
+            </label>
+          </div>
+          <footer class="pt-2 flex items-center justify-end gap-2">
+            <button id="cancel-log-modal-btn" type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container cursor-pointer">
+              <span data-design-text-token="label-md">Cancel</span>
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer">
+              <span data-design-text-token="label-md">Save Session</span>
+            </button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const GAME_DATA = {
+        all: {
+          label: 'All Minis',
+          counts: { unbuilt: 58, primed: 75, wip: 64, battleReady: 214, paradeReady: 75 }
+        },
+        '40k': {
+          label: '40K Minis',
+          counts: { unbuilt: 24, primed: 28, wip: 25, battleReady: 102, paradeReady: 35 }
+        },
+        aos: {
+          label: 'AoS Minis',
+          counts: { unbuilt: 22, primed: 26, wip: 24, battleReady: 58, paradeReady: 18 }
+        },
+        killteam: {
+          label: 'KT Minis',
+          counts: { unbuilt: 4, primed: 5, wip: 4, battleReady: 31, paradeReady: 18 }
+        },
+        bloodbowl: {
+          label: 'BB Minis',
+          counts: { unbuilt: 8, primed: 16, wip: 11, battleReady: 23, paradeReady: 4 }
+        }
+      };
+
+      const STATUS_META = [
+        { key: 'paradeReady', label: 'Parade Ready', color: '#732EE4', dotClass: 'bg-light-parade-ready' },
+        { key: 'battleReady', label: 'Battle Ready', color: '#006C4E', dotClass: 'bg-light-battle-ready' },
+        { key: 'wip', label: 'WIP', color: '#904D00', dotClass: 'bg-light-wip' },
+        { key: 'primed', label: 'Primed', color: '#1360A5', dotClass: 'bg-light-primed' },
+        { key: 'unbuilt', label: 'Unbuilt', color: '#0061A3', dotClass: 'bg-light-unbuilt' }
+      ];
+
+      const svg = document.getElementById('painting-pie-svg');
+      const legendEl = document.getElementById('pie-legend');
+      const centerCountEl = document.getElementById('pie-center-count');
+      const centerLabelEl = document.getElementById('pie-center-label');
+      const tabs = document.querySelectorAll('.game-tab');
+
+      function renderPie(gameKey) {
+        const entry = GAME_DATA[gameKey] || GAME_DATA.all;
+        const counts = entry.counts;
+        const total = Object.values(counts).reduce((a, b) => a + b, 0);
+
+        centerCountEl.textContent = String(total);
+        centerLabelEl.textContent = entry.label;
+
+        const r = 44;
+        const circumference = 2 * Math.PI * r;
+        let offset = 0;
+
+        svg.innerHTML = '';
+        legendEl.innerHTML = '';
+
+        STATUS_META.forEach((status) => {
+          const val = counts[status.key] || 0;
+          const pct = total > 0 ? Math.round((val / total) * 100) : 0;
+          const dash = total > 0 ? (val / total) * circumference : 0;
+
+          if (val > 0) {
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('cx', '60');
+            circle.setAttribute('cy', '60');
+            circle.setAttribute('r', String(r));
+            circle.setAttribute('fill', 'transparent');
+            circle.setAttribute('stroke', status.color);
+            circle.setAttribute('stroke-width', '20');
+            circle.setAttribute('stroke-dasharray', `${dash} ${circumference}`);
+            circle.setAttribute('stroke-dashoffset', String(-offset));
+            svg.appendChild(circle);
+            offset += dash;
+          }
+
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-3 py-1';
+          li.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full ${status.dotClass} shrink-0" aria-hidden="true"></span>
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">${status.label}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-mono-sm text-light-on-surface font-semibold tabular-nums" data-design-text-token="mono-sm">${val}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-9 text-right" data-design-text-token="mono-sm">${pct}%</span>
+            </div>
+          `;
+          legendEl.appendChild(li);
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.className = 'game-tab px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change cursor-pointer';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.className = 'game-tab px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer';
+          renderPie(tab.dataset.game);
+        });
+      });
+
+      renderPie('all');
+
+      // Quick Log Modal
+      const modal = document.getElementById('log-session-modal');
+      const openBtn = document.getElementById('open-log-modal-btn');
+      const closeBtn = document.getElementById('close-log-modal-btn');
+      const cancelBtn = document.getElementById('cancel-log-modal-btn');
+      const form = document.getElementById('log-session-form');
+
+      function closeModal() {
+        modal.hidden = true;
+      }
+
+      openBtn.addEventListener('click', () => { modal.hidden = false; });
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        closeModal();
+      });
+    })();
+  </script>
+
+
+</body></html>
